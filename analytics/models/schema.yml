@@ -1,4 +1,5 @@
 version: 2
+
 models:
   - name: job_postings
     description: cleaned postings
@@ -47,3 +48,19 @@ models:
         description: "Posting location; the grain. (2,472 null-locations)"
       - name: postings
         description: Postings counted for the location.
+
+  - name: monthly_summary
+    description: Monthly posting totals and remote share, built from jobs_per_month and job_postings.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Posting month.
+      - name: total_postings
+        description: Total postings that month, all roles.
+      - name: remote_postings
+        description: Postings flagged work-from-home that month.
+      - name: pct_remote
+        description: Share of remote postings, in percent (1 decimal).
