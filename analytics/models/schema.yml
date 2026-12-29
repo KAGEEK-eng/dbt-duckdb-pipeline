@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: job_postings
+    description: cleaned postings
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_id
+        description: the scraper's posting id; re-scraped postings repeat it.
+      - name: job_title
+        description: posting title as scraped; blank on the scraper's side is a null here.
+      - name: company_name
+        description: Employer name as scraped.
+      - name: job_location
+        description: Posting location as scraped.
+      - name: job_via
+        description: "posting platform as scraped ('via linkedin')"
+      - name: search_date
+        description: the date of the scrape
+      - name: search_term
+        description: the search term used to find the job posting
+
+  - name: jobs_per_month
+    description: Monthly posting counts by role.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: month
+        description: Posting month, truncated from search_date.
+      - name: role
+        description: search role (search_term).
+      - name: postings
+        description: Postings counted for the role that month.
+
+  - name: top_locations
+    description: Top 10 locations by posting count.
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    columns:
+      - name: job_location
+        description: "Posting location; the grain. (2,472 null-locations)"
+      - name: postings
+        description: Postings counted for the location.
