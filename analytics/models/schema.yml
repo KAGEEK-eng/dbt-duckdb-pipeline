@@ -12,6 +12,8 @@ models:
         description: the scraper's posting id; re-scraped postings repeat it.
       - name: job_title
         description: posting title as scraped; blank on the scraper's side is a null here.
+        data_tests:
+          - not_null
       - name: company_name
         description: Employer name as scraped.
       - name: job_location
@@ -57,7 +59,10 @@ models:
         columns: true
     columns:
       - name: month
-        description: Posting month.
+        description: Year and month of the summary.
+        data_tests:
+          - unique
+          - not_null
       - name: total_postings
         description: Total postings that month, all roles.
       - name: remote_postings
